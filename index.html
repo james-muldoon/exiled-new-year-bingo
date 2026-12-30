@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OSRS PvM Bingo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211b14;color:#f0e4c9;font:15px Georgia,serif;background-image:radial-gradient(ellipse at top,#4b3d2b,#211b14 75%)}header,main,footer{max-width:1440px;margin:auto;padding:20px}header{text-align:center;border-bottom:2px solid #796348}h1{font-size:clamp(28px,5vw,48px);color:#f3c76b;text-shadow:2px 2px #18120c;margin:8px 0}h2,h3{margin:0;color:#f1cb82}p{line-height:1.5}.sub{color:#c7b99d}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 20px}.score{font-size:26px;color:#f5ce72}.tools{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;background:#59472e;border:1px solid #a58a59;color:#fff1d4;border-radius:5px;padding:9px 14px;font:inherit}button:hover{background:#735a38}button:focus-visible,input:focus-visible{outline:2px solid #f6c46a;outline-offset:2px}.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}.panel{border:2px solid #786447;box-shadow:inset 0 0 0 2px #30261b,0 4px 10px #0005;background:#3b3023;border-radius:8px;padding:14px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #796347;padding-bottom:9px;gap:8px}.points{color:#f5ce72;font-weight:bold}.equipment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;margin:14px 0;background:linear-gradient(90deg,transparent 49%,#211a12 49%,#211a12 51%,transparent 51%);padding:4px}.slot{background:#493b2b;border:1px solid #79664b;border-radius:5px;padding:5px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}.slot.done{border-color:#a3ba6b;background:#3c4930}.slot .label{font-size:12px;color:#e5d2ae;text-align:center}.icon{width:46px;height:46px;display:block;background:#615b50;border:2px ridge #91816a;border-radius:6px;padding:5px;box-shadow:inset 0 0 8px #28251f}.icon svg{width:100%;height:100%;fill:#8c8779;stroke:#34322d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.slot input[type=text]{width:100%;min-width:0;background:#261f17;border:1px solid #756246;border-radius:3px;color:#f4e5c8;padding:5px;font:12px Georgia,serif}.check{display:flex;align-items:center;gap:3px;font-size:12px;color:#d7c8a9}.check input{accent-color:#9caf63;margin:0;width:15px;height:15px}.blank{visibility:hidden}.slot[data-slot="Head"]{grid-column:2;grid-row:1}.slot[data-slot="Neck"]{grid-column:2;grid-row:2}.slot[data-slot="Main hand"]{grid-column:1;grid-row:3}.slot[data-slot="Body"]{grid-column:2;grid-row:3}.slot[data-slot="Off Hand"]{grid-column:3;grid-row:3}.slot[data-slot="Legs"]{grid-column:2;grid-row:4}.slot[data-slot="Gloves"]{grid-column:1;grid-row:5}.slot[data-slot="Boots"]{grid-column:2;grid-row:5}.slot[data-slot="Ring"]{grid-column:3;grid-row:5}.rules{margin-top:20px;background:#342a1f;border:1px solid #786447;border-radius:7px;padding:16px}.rules li{margin:6px 0;line-height:1.4}.note{font-size:12px;color:#c5b69b}.progress{height:7px;background:#211a12;border-radius:8px;overflow:hidden;margin-top:6px}.progress span{display:block;height:100%;background:#9caf63}footer{font-size:12px;color:#b5a68b;text-align:center}#importfile{display:none}@media(max-width:430px){header,main,footer{padding:10px}.panel{padding:9px}.equipment{gap:5px;padding:0}.slot{padding:4px}.icon{width:38px;height:38px}}@media print{body{background:white;color:#111}.tools,.note{display:none}.board{grid-template-columns:repeat(2,1fr)}.panel,.rules,.slot{background:white;color:#111;break-inside:avoid}.slot input[type=text]{color:#111;background:white}h1,h2,h3,.points,.label{color:#222!important}}
+</style></head><body>
+<header><h1>Old School RuneScape Bingo</h1><div class="sub">PvM &amp; Clue Collection • Equipment Loadouts</div></header>
+<main><div class="toolbar"><div><div class="score">Total: <strong id="total">0</strong> pts</div><div class="sub" id="count">0 / 54 slots completed</div><div class="progress"><span id="bar" style="width:0%"></span></div></div><div class="tools"><button id="save">Export save</button><button id="load">Import save</button><button id="reset">Reset</button><input id="importfile" type="file" accept=".json,application/json"></div></div>
+<div class="board" id="board"></div>
+<section class="rules"><h2>Rules</h2><ul>
+<li>Items must be obtained through PVM (drops or chests) or Clue Scrolls.</li>
+<li>An item can only be used once.</li>
+<li>An item can be used in a lower category (i.e. a 50k+ item in 10k+).</li>
+<li>A gem can be used once per slot. In the case of Zenytes, once only; you don't have to get an onyx as well.</li>
+<li>A 2h weapon can be used to complete Main hand only.</li>
+<li>Items made from components (Ballista, Crystal Armour) are allowed if all components are collected (3 seeds for body, etc.).</li>
+<li>Items that are upgrades (Cerb Boots, Avernic, Visages etc.) require only the most expensive item, Avernic for Def, Rangers for Peg etc.</li>
+<li>Ornament kits do not count outside of clue table.</li>
+</ul><p class="note">Enter the item and who achieved it, then tick Done to award the category's points. Rules are checked manually. Set bonuses are not included because no bonus values were supplied. Progress is saved in this browser when local storage is available; use Export save to share or back it up.</p></section>
+</main><footer>OSRS community bingo tracker • HTML • Internet needed for item images</footer>
+<script>
+const shapes={
+Head:'<path d="M9 25V15C9 3 39 3 39 15v10l-5 4v10h-7V24h-6v15h-7V29z"/><path d="M15 17q9-8 18 0l-3 7h-5v-5h-3v5h-5z"/>',
+Neck:'<path d="M10 13l5 12 9 8 9-8 5-12-4 1-5 10-5 3-5-3-5-10z"/><path d="M24 28l6 6-6 7-6-7z"/>',
+'Main hand':'<path d="M7 7l6 2 22 24-4 4L9 14zM27 35l10-8 3 3-10 9zM34 36l6 6 3-3-6-6z"/>',
+Body:'<path d="M15 8l6 4h6l6-4 10 8-5 10-6-3v17H16V23l-6 3-5-10z"/><path d="M19 11q5 10 10 0" fill="none"/>',
+'Off Hand':'<path d="M7 9l9 2 8-5 8 5 9-2v17q-2 11-17 17Q9 37 7 26z"/><path d="M24 15v18m-8-10h16" fill="none"/>',
+Legs:'<path d="M13 6h22l2 12-5 24h-9l1-20-3 20h-9l-2-24z"/><path d="M13 13h22" fill="none"/>',
+Gloves:'<path d="M5 27l4-7 4 1 2-10 4 1 1 8 5-3 5 4-1 9-10 10H9zM25 10l6-5 4 3 1 8 5 3-1 8-7 3-5-7 3-6z"/>',
+Boots:'<path d="M8 9h12v19l-2 9H5v-7l4-5zM27 7h12v18l5 7v6H25l-2-7 5-7z"/>',
+Ring:'<path fill-rule="evenodd" d="M24 14a15 15 0 1 0 0 30 15 15 0 1 0 0-30zm0 6a9 9 0 1 1 0 18 9 9 0 1 1 0-18z"/><path d="M17 7l7-4 7 4-2 9h-10z"/>'
+};
+const cats=[['10k+',1],['50k+',2],['100k+',5],['1m+',10],['5m+',15],['Clues',7]];
+const slots=['Head','Neck','Main hand','Body','Off Hand','Legs','Gloves','Boots','Ring'];
+const entries=[];let data={};const storage='osrs-pvm-bingo-v1';
+function icon(s){return '<span class="icon" aria-hidden="true"><svg viewBox="0 0 48 48">'+shapes[s]+'</svg></span>'}
+function slot(s,id,points){entries.push({id,points});return '<div class="slot" data-slot="'+s+'" data-id="'+id+'">'+icon(s)+'<span class="label">'+s+'</span><input type="text" aria-label="'+s+' item" placeholder="Item" data-field="item" list="items-'+s.replace(/ /g,'-')+'"><input type="text" aria-label="'+s+' achieved by" placeholder="Achieved by" data-field="by"><label class="check"><input type="checkbox" data-field="done"> Done</label></div>'}
+document.getElementById('board').innerHTML=cats.map(([name,pts],i)=>'<section class="panel"><div class="panelhead"><h2>'+name+'</h2><span class="points" id="score'+i+'">0 pts</span></div><div class="equipment">'+slots.map((s,j)=>slot(s,'c'+i+'s'+j,pts)).join('')+'</div></section>').join('');
+function render(){document.querySelectorAll('.slot').forEach(el=>{const d=data[el.dataset.id]||{};el.querySelectorAll('[data-field]').forEach(inp=>{if(inp.type==='checkbox')inp.checked=!!d.done;else inp.value=d[inp.dataset.field]||''});el.classList.toggle('done',!!d.done)});score()}
+function score(){let total=0,n=0,cs=0;const sums=Array(6).fill(0);entries.forEach(e=>{if(data[e.id]?.done){total+=e.points;n++;sums[Number(e.id[1])]+=e.points}});sums.forEach((s,i)=>document.getElementById('score'+i).textContent=s+' pts');document.getElementById('total').textContent=total;document.getElementById('count').textContent=n+' / '+entries.length+' slots completed';document.getElementById('bar').style.width=(100*n/entries.length)+'%'}
+function persist(){try{localStorage.setItem(storage,JSON.stringify(data))}catch(e){}}
+function clean(obj){const out={};if(!obj||typeof obj!=='object')return out;entries.forEach(e=>{const v=obj[e.id];if(v&&typeof v==='object')out[e.id]={item:typeof v.item==='string'?v.item:'',by:typeof v.by==='string'?v.by:'',done:v.done===true}});return out}
+try{data=clean(JSON.parse(localStorage.getItem(storage)||'{}'))}catch(e){}
+render();
+document.addEventListener('input',e=>{const field=e.target.dataset.field;if(!field)return;const el=e.target.closest('.slot'),id=el.dataset.id;data[id]??={};data[id][field]=field==='done'?e.target.checked:e.target.value;el.classList.toggle('done',!!data[id].done);persist();score()});
+document.getElementById('reset').onclick=()=>{if(confirm('Clear all bingo progress?')){data={};persist();render()}};
+document.getElementById('save').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='osrs-bingo-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const file=document.getElementById('importfile');document.getElementById('load').onclick=()=>file.click();file.onchange=async()=>{if(!file.files[0])return;try{const obj=JSON.parse(await file.files[0].text());if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error();if(confirm('Replace current progress with this save?')){data=clean(obj);persist();render()}}catch(e){alert('Invalid save file.')}file.value=''};
+</script>
+<script>
+// Equipment suggestions: OSRSBox supplies slot metadata; Wiki supplies GE item names.
+const slotKeys={'Head':['head'],'Neck':['neck'],'Main hand':['weapon','2h'],'Body':['body'],'Off Hand':['shield'],'Legs':['legs'],'Gloves':['hands'],'Boots':['feet'],'Ring':['ring']};
+const fallback={
+Head:['Abyssal whip','Helm of neitiznot','Neitiznot faceguard','Serpentine helm','Tanzanite helm','Magma helm','Torva full helm','Ancestral hat','Masori mask','Bow of faerdhinen'],
+Neck:['Amulet of fury','Amulet of torture','Amulet of blood fury','Occult necklace','Necklace of anguish','Amulet of glory','Amulet of avarice'],
+'Main hand':['Abyssal whip','Abyssal tentacle','Dragon scimitar','Dragon warhammer','Bandos godsword','Armadyl crossbow','Twisted bow','Scythe of vitur','Tumeken’s shadow','Zamorakian spear','Dragon hunter lance','Trident of the seas','Toxic blowpipe','Arclight','Emberlight'],
+Body:['Bandos chestplate','Torva platebody','Armadyl chestplate','Ancestral robe top','Masori body','Crystal body','Dragon chainbody','Barrows - ahrim’s robetop'],
+'Off Hand':['Dragon defender','Avernic defender','Dragonfire shield','Dragonfire ward','Twisted buckler','Spectral spirit shield','Arcane spirit shield','Elysian spirit shield'],
+Legs:['Bandos tassets','Torva platelegs','Armadyl chainskirt','Ancestral robe bottom','Masori chaps','Crystal legs','Dragon platelegs'],
+Gloves:['Barrows gloves','Ferocious gloves','Tormented bracelet','Zaryte vambraces','Ranger gloves','Mithril gloves'],
+Boots:['Ranger boots','Pegasian boots','Eternal boots','Primordial boots','Dragon boots','Bandos boots','Guardian boots'],
+Ring:['Berserker ring','Archers ring','Seers ring','Treasonous ring','Lightbearer','Brimstone ring','Ultor ring','Venator ring','Magus ring','Torture relic']
+
+};
+// Only suggestions, not a drop eligibility or value validator.
+const itemIds={};
+const slotNames={};
+for(const [slotName] of Object.entries(slotKeys)){
+  slotNames[slotName]=new Set((fallback[slotName]||[]).filter(n=>!['Abyssal whip','Bow of faerdhinen','Torture relic','Barrows - ahrim’s robetop'].includes(n)));
+  const dl=document.createElement('datalist');dl.id='items-'+slotName.replace(/ /g,'-');document.body.appendChild(dl);
+}
+function fill(slotName){
+ const dl=document.getElementById('items-'+slotName.replace(/ /g,'-'));
+ dl.replaceChildren(...Array.from(slotNames[slotName]).sort((a,b)=>a.localeCompare(b)).map(n=>{const o=document.createElement('option');o.value=n;return o}));
+}
+Object.keys(slotKeys).forEach(fill);
+const status=document.createElement('p');status.className='note';status.id='catalogue-status';
+status.textContent='Item suggestions: built-in starter list. Loading additional equipment…';
+document.querySelector('.toolbar').after(status);
+async function loadSlot(key){
+ const urls=[
+  'https://www.osrsbox.com/osrsbox-db/items-json-slot/items-'+key+'.json',
+  'https://raw.githubusercontent.com/osrsbox/osrsbox-db/master/docs/items-json-slot/items-'+key+'.json'
+ ];
+ for(const url of urls){
+  try{
+   const r=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP');
+   const json=await r.json();const items=Array.isArray(json)?json:Object.values(json);
+   const names=items.filter(x=>x&&typeof x.name==='string'&&x.equipable_by_player!==false&&!x.duplicate&&!x.noted&&!x.placeholder).map(x=>x.name);
+   if(!names.length)throw Error('empty');
+   items.forEach(x=>{if(x && x.name && x.id && !x.noted && !x.placeholder && !x.duplicate) itemIds[x.name]=x.id;});
+   document.querySelectorAll('.slot').forEach(el=>window.refreshItemImage?.(el));
+   return names;
+  }catch(e){}
+ }
+ throw Error('unavailable');
+}
+(async()=>{
+ let ok=0,failed=0;
+ await Promise.all(Object.entries(slotKeys).map(async([slotName,keys])=>{
+  for(const key of keys){try{const names=await loadSlot(key);names.forEach(n=>slotNames[slotName].add(n));ok++;}catch(e){failed++;}}
+  fill(slotName);
+ }));
+ status.textContent=failed?'Equipment catalogue partially loaded or unavailable. Starter suggestions and manual entry remain available.':'Equipment dropdowns loaded. Type to search by slot. Verify drop eligibility and value manually.';
+})();
+</script>
+
+<style>
+.icon{position:relative;display:flex;align-items:center;justify-content:center;padding:3px}
+.icon img.item-sprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;display:none}
+.icon.has-item img.item-sprite{display:block}
+.icon.has-item svg{visibility:hidden}
+</style>
+<script>
+// Direct wiki image URLs avoid Special:FilePath redirects on local HTML files.
+(function(){
+ // MediaWiki stores images in directories derived from the MD5 of the filename.
+ function md5(str){
+  const bytes=new TextEncoder().encode(str), len=bytes.length;
+  const size=Math.ceil((len+9)/64)*64, buf=new Uint8Array(size);buf.set(bytes);buf[len]=128;
+  const dv=new DataView(buf.buffer);dv.setUint32(size-8,(len*8)>>>0,true);dv.setUint32(size-4,Math.floor(len/536870912),true);
+  let a=0x67452301,b=0xefcdab89,c=0x98badcfe,d=0x10325476;
+  const shifts=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  for(let off=0;off<size;off+=64){let A=a,B=b,C=c,D=d;
+   for(let i=0;i<64;i++){let f,g;if(i<16){f=(B&C)|(~B&D);g=i;}else if(i<32){f=(D&B)|(~D&C);g=(5*i+1)%16;}else if(i<48){f=B^C^D;g=(3*i+5)%16;}else{f=C^(B|~D);g=(7*i)%16;}
+    const t=(A+f+Math.floor(Math.abs(Math.sin(i+1))*4294967296)+dv.getUint32(off+4*g,true))|0;
+    const sh=shifts[(i>>4)*4+i%4];A=D;D=C;C=B;B=(B+((t<<sh)|(t>>>(32-sh))))|0;
+   }a=(a+A)|0;b=(b+B)|0;c=(c+C)|0;d=(d+D)|0;
+  }
+  return [a,b,c,d].map(n=>[0,8,16,24].map(k=>((n>>>k)&255).toString(16).padStart(2,'0')).join('')).join('');
+ }
+ function wikiURL(name){const file=name.replace(/ /g,'_')+'.png';const hash=md5(file);return 'https://oldschool.runescape.wiki/images/'+hash[0]+'/'+hash.slice(0,2)+'/'+encodeURIComponent(file);}
+ function update(el){
+  const input=el.querySelector('[data-field="item"]'), icon=el.querySelector('.icon');if(!input||!icon)return;
+  const name=input.value.trim(), id=itemIds[name];
+  const key=name+'|'+(id||'');if(icon.dataset.item===key)return;icon.dataset.item=key;
+  icon.classList.remove('has-item');icon.querySelector('img.item-sprite')?.remove();icon.title=name||'Empty equipment slot';
+  if(!name)return;
+  const img=document.createElement('img');img.className='item-sprite';img.alt=name;img.referrerPolicy='no-referrer';
+  const urls=[wikiURL(name),'https://oldschool.runescape.wiki/w/Special:FilePath/'+encodeURIComponent(name.replace(/ /g,'_')+'.png')];
+  if(id)urls.push('https://www.osrsbox.com/osrsbox-db/items-icons/'+id+'.png','https://raw.githubusercontent.com/osrsbox/osrsbox-db/master/docs/items-icons/'+id+'.png');
+  let i=0;img.onload=()=>{if(icon.dataset.item===key){icon.classList.add('has-item');icon.title=name;}};
+  img.onerror=()=>{if(icon.dataset.item!==key)return;if(++i<urls.length)img.src=urls[i];else{icon.classList.remove('has-item');icon.title='Image unavailable: '+name;}};
+  icon.appendChild(img);img.src=urls[0];
+ }
+ window.refreshItemImage=update;
+ document.querySelectorAll('.slot').forEach(update);
+ document.addEventListener('input',e=>{if(e.target.dataset.field==='item')update(e.target.closest('.slot'))});
+ const originalRender=render;render=function(){originalRender();document.querySelectorAll('.slot').forEach(update)};
+})();
+</script>
+
+</body></html>
